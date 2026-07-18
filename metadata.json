@@ -1,0 +1,6 @@
+{
+  "name": "Jovens da Piedade",
+  "description": "Aplicativo oficial do grupo de jovens da Paróquia da Piedade. Contém feed de postagens editáveis, próximos eventos com RSVP, grupos de interesse e aulas com chat em tempo real, além de perfis detalhados de membros com indicação clara de funções (Administradores, Líderes e Participantes).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

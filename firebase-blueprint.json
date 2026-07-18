@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "Perfil de membro do grupo de jovens",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["Membro", "Líder", "Administrador"] },
+        "bio": { "type": "string" },
+        "instagram": { "type": "string" },
+        "joinedAt": { "type": "string" },
+        "age": { "type": "number" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Postagem do blog do grupo de jovens",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "likes": { "type": "number" },
+        "likedBy": { "type": "array" },
+        "viewsCount": { "type": "number" }
+      },
+      "required": ["id", "title", "content", "authorId", "authorName", "createdAt"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Comentário em uma postagem",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "postId", "authorId", "authorName", "content", "createdAt"]
+    },
+    "Photo": {
+      "title": "Photo",
+      "description": "Foto da galeria do grupo de jovens",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "likes": { "type": "number" },
+        "likedBy": { "type": "array" }
+      },
+      "required": ["id", "imageUrl", "authorId", "authorName", "createdAt"]
+    },
+    "Event": {
+      "title": "Event",
+      "description": "Próximos eventos da comunidade",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string" },
+        "location": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "isImportant": { "type": "boolean" },
+        "attendees": { "type": "array" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "title", "description", "date", "time", "location", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Notificações push/in-app de eventos ou novidades",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string" },
+        "targetId": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "isReadBy": { "type": "array" }
+      },
+      "required": ["id", "title", "body", "type", "createdAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Grupo de interesse ou aula do grupo de jovens",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "members": { "type": "array" },
+        "category": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "name", "description", "members", "createdAt"]
+    },
+    "GroupMessage": {
+      "title": "GroupMessage",
+      "description": "Mensagem do chat de um grupo",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhoto": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "groupId", "authorId", "authorName", "content", "createdAt"]
+    },
+    "Credential": {
+      "title": "Credential",
+      "description": "Credenciais de login associadas a um e-mail",
+      "type": "object",
+      "properties": {
+        "password": { "type": "string" },
+        "memberId": { "type": "string" }
+      },
+      "required": ["password", "memberId"]
+    }
+  },
+  "firestore": {
+    "credentials/{email}": {
+      "schema": { "$ref": "#/entities/Credential" },
+      "description": "Coleção de credenciais de login seguras"
+    },
+    "members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Coleção de perfis de membros do grupo"
+    },
+    "posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Coleção de postagens de blog"
+    },
+    "posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/Comment" },
+      "description": "Coleção de comentários de uma postagem"
+    },
+    "gallery/{photoId}": {
+      "schema": { "$ref": "#/entities/Photo" },
+      "description": "Coleção de fotos da galeria de eventos"
+    },
+    "events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Coleção de eventos futuros da comunidade"
+    },
+    "notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Coleção de notificações importantes"
+    },
+    "groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" },
+      "description": "Coleção de grupos de interesse"
+    },
+    "groups/{groupId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/GroupMessage" },
+      "description": "Coleção de mensagens do chat do grupo"
+    }
+  }
+}
